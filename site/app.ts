@@ -29,6 +29,12 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const app = document.getElementById('app')!;
 const load = async (id: string) => ((await import(`../${id}/web.js`)) as { default: Sim }).default;
 
+/** a short message at the bottom, with one thing to click if needed */
+function say(text: string, act?: [string, () => void]) {
+  document.querySelector('.toast')?.remove();
+  const el = h('div', { cls: 'toast cut', role: 'status' }, text, act ? h('button', { onclick: () => { el.remove(); act[1](); } }, act[0]) : null);
+  document.body.append(el); setTimeout(() => el.remove(), act ? 7000 : 2600);
+}
 /** a canvas that always has as many pixels as the screen shows */
 function fit(cv: HTMLCanvasElement) {
   const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), w = Math.max(1, Math.round(r.width * d)), hh = Math.max(1, Math.round(r.height * d));
@@ -292,6 +298,13 @@ async function play(entry: Entry, link: Link) {
     const k = e.kind ? kind(e.kind) : null;
     return k ? `${e.n} ${e.n === 1 ? k.name : k.plural}` : `Lightning on ${e.n} ${e.n === 1 ? 'plot' : 'plots'}`;
   };
+  /** back to this world as it was: its own seed, its own rules, nobody dropped in */
+  function reset() {
+    const was = { seed, off: [...t.off], edits: [...t.edits] }, y = shown(), w = world;
+    playing = false; open(w, w.seed, undefined, y);
+    say('Back to the original.', ['Undo', () => { playing = false; open(w, was.seed, was, y); }]);
+  }
+  const head = (title: string) => h('div', { cls: 'row' }, h('h2', {}, title), h('button', { cls: 'btn cut reset', title: 'Undo every change', disabled: seed === world.seed && !t.edits.length && !t.off.size, onclick: reset }, 'Reset'));
   let sliders: { key: string; set: (v: number) => void }[] = [];
   function panel() {
     sliders = [];
@@ -299,13 +312,13 @@ async function play(entry: Entry, link: Link) {
     const mine = t.edits.length > 0 && h('div', {}, h('h2', { style: 'margin-bottom:6px' }, 'What you did'), h('ul', { cls: 'mine' }, ...t.edits.map((e, i) => h('li', {}, h('span', { cls: 'd' }, `${e.y}`), said(e), h('button', { 'aria-label': `Undo: ${said(e)}`, title: 'Undo', onclick: () => { const y = e.y; t.removeEdit(i); changed(y); } }, '✕')))));
     if (tab === 'people') {
       const tools: [number, string, string, Node, string, string][] = [[-1, 'Look', 'Meet a family', icon(I.look), '', ''], ...sim.kinds.map((k) => [k.id, k.name, k.says, h('img', { src: pic(k.id), alt: '' }), k.color, k.ink] as [number, string, string, Node, string, string]), [0, 'Lightning', 'Nobody survives it', icon(I.bolt), '', '']];
-      pane.replaceChildren(h('h2', {}, 'Play god'),
+      pane.replaceChildren(head('Play god'),
         h('p', { cls: 'hint' }, tool < 0 ? 'Pick someone, then a spot on the map.' : tool ? `Click the map to drop ${amount === 1 ? `one ${kind(tool).name}` : `${amount} ${kind(tool).plural}`} in.` : 'Click the map to strike.'),
         h('div', { cls: 'row' }, h('span', {}, 'How many'), h('div', { cls: 'seg', role: 'group', 'aria-label': 'How many' }, ...AMOUNTS.map((a) => h('button', { 'aria-pressed': String(a === amount), onclick: () => { amount = a; dirty = true; panel(); } }, `${a}`)))),
         h('div', { cls: 'tools' }, ...tools.map(([id, n, says, p, c, ink]) => h('button', { cls: 'tool cut', 'aria-pressed': String(tool === id), style: c ? `--k:${c};--ki:${ink}` : '', onclick: () => { tool = id; if (id >= 0) { playing = false; closeInfo(); } panel(); } }, p, h('span', {}, n, h('small', {}, says))))),
         mine || '');
     } else if (tab === 'rules') {
-      pane.replaceChildren(h('h2', {}, 'Rules'), h('p', {}, `A change counts from the ${sim.unit.toLowerCase()} you’re looking at. Go back to ${sim.unit.toLowerCase()} 0 to change the whole history.`),
+      pane.replaceChildren(head('Rules'), h('p', {}, `A change counts from the ${sim.unit.toLowerCase()} you’re looking at. Go back to ${sim.unit.toLowerCase()} 0 to change the whole history.`),
         ...sim.rules.map((r) => {
           const out = h('output'), input = h('input', { type: 'range', min: r.min, max: r.max, step: r.step, id: `rule-${r.key}`, 'aria-describedby': `help-${r.key}` }) as HTMLInputElement;
           const set = (v: number) => { if (document.activeElement !== input || !held) input.value = String(v); out.textContent = r.show(held && document.activeElement === input ? Number(input.value) : v); };
@@ -317,7 +330,7 @@ async function play(entry: Entry, link: Link) {
         }), mine || '');
     } else {
       const ms = moments();
-      pane.replaceChildren(h('h2', {}, 'Choose a start'),
+      pane.replaceChildren(head('Choose a start'),
         ...sim.worlds.map((w) => h('button', { cls: 'world cut', 'aria-pressed': String(w === world), onclick: () => { playing = false; open(w, w.seed); } }, h('b', {}, w.name), h('span', {}, w.note))),
         h('div', { cls: 'row' }, h('span', {}, `Seed ${seed}`), h('button', { cls: 'btn cut', style: '--fill:var(--panel2)', onclick: () => { const s = 1 + Math.floor(Math.random() * 99999); const at = world.from; open(world, s, { off: [...t.off], edits: [...t.edits] }, at); setPlaying(true); } }, 'New seed')),
         h('p', {}, 'Same rules, different luck. The same seed always gives the same history.'),
@@ -350,10 +363,7 @@ async function play(entry: Entry, link: Link) {
     const url = `${location.origin}${location.pathname}#${entry.id}?${p}`;
     let ok = true;
     try { await navigator.clipboard.writeText(url); } catch { ok = false; }
-    document.querySelector('.toast')?.remove();
-    if (!ok) { prompt('Copy this link', url); return; }
-    const toast = h('div', { cls: 'toast cut', role: 'status' }, 'Link copied. It opens this exact history.');
-    document.body.append(toast); setTimeout(() => toast.remove(), 2600);
+    if (ok) say('Link copied. It opens this exact history.'); else prompt('Copy this link', url);
   }
 
   // ---- every frame
@@ -417,7 +427,7 @@ async function play(entry: Entry, link: Link) {
 // ---------- start ----------
 const sims = (await (await fetch('sims.json')).json()) as Entry[];
 async function route() {
-  stop(); stop = () => {};
+  stop(); stop = () => {}; document.querySelector('.toast')?.remove();
   const l = readLink(location.hash), e = l && sims.find((s) => s.id === l.id);
   try { if (e) await play(e, l!); else await home(sims); }
   catch (err) { console.error(err); app.replaceChildren(h('main', { cls: 'home' }, h('h1', {}, 'That broke'), h('p', {}, 'This simulation could not start. Reload the page to try again.'))); }
