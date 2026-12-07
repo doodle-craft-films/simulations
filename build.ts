@@ -47,7 +47,7 @@ export async function build() {
     module(`${id}/web.ts`);
     if (fs.existsSync(path.join(ROOT, id, 'web'))) fs.cpSync(path.join(ROOT, id, 'web'), path.join(OUT, id, 'web'), { recursive: true });
   }
-  for (const f of ['index.html', 'style.css', 'play-banner.png']) write(f, fs.readFileSync(path.join(ROOT, 'site', f)));
+  for (const f of ['index.html', 'style.css', 'play-banner.png', 'icon.png']) write(f, fs.readFileSync(path.join(ROOT, 'site', f)));
   write('sims.json', JSON.stringify(sims, null, 1));
   write('.nojekyll', '');
   return sims.map((s) => s.title);
