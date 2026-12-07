@@ -58,6 +58,7 @@ export function newborn(w: World, strat: number, why: string) {
   const [x, y] = centre(w);
   // a child (age 5 or under) living nearest the island centre
   const c = near(w, x, y, 1, (c) => w.strat[c] !== 0 && w.strat[c] !== strat && w.age[c] <= 5)[0];
+  if (c === undefined) return { cells: [], dyns: [] }; // nobody to change (possible on the web page, where history can be edited)
   const wealth = w.wealth[c], age = w.age[c], parentStrat = w.strat[c];
   const dyn = place(w, c, strat, wealth, age, 0, why);
   return { cells: [c], dyns: [dyn], pid: w.pid[c], strat: NAMES[strat], age, wealth: Math.round(wealth), parentStrat: NAMES[parentStrat] };

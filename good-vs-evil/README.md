@@ -98,9 +98,10 @@ Results go to `runs/`: pictures, a chart, a summary and, if you have [ffmpeg](ht
 |---|---|
 | `sim.ts` | the model: the island, the people, one year of history |
 | `exp.ts` | the experiments, and the years in which I step in |
-| `run.ts` | the command line: runs, replays, odds |
+| `run.ts`, `state.ts` | the command line: runs, replays, odds |
 | `gfx.ts` | pictures and charts, without libraries |
 | `check-video.ts` | every number from the video, measured again |
+| `web.ts` | the simulation on the [web page](../README.md#play-them); `test-web.ts` checks that it is the same history |
 | `results/` | the main history, and the odds of every experiment over 100 seeds |
 | `RESULTS.md` | everything I found, with the command that reproduces it |
 | `DECISIONS.md` | every modelling choice and why |

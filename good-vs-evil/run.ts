@@ -10,8 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawn } from 'node:child_process';
-import { DEFAULTS, makeWorld, step, finish, tierOf, snapshot, restore, reseed, neighbourCounts, NAMES, NS, THIEF } from './sim.ts';
+import { DEFAULTS, makeWorld, step, finish, tierOf, reseed, neighbourCounts, NAMES, NS, THIEF } from './sim.ts';
 import type { World, Params, YearStats } from './sim.ts';
+import { snapshot, restore } from './state.ts';
 import { EXPS } from './exp.ts';
 import type { Variant } from './exp.ts';
 import { frame, chart, png } from './gfx.ts';
@@ -192,7 +193,7 @@ export function eras(hist: YearStats[]) {
   return { reigns: reigns.filter((r) => r.to - r.from >= 5), leaderChanges: reigns.length - 1, collapses, crashes, golden, thiefSurges: surges };
 }
 
-function summarize(exp: string, name: string, v: Variant, w: World, setup: unknown, actions: Record<string, unknown>[], tracked: { label: string; dyns: number[]; from: number; sizes: number[] }[]) {
+function summarize(exp: string, name: string, v: Variant, w: World, setup: unknown, actions: Record<string, unknown>[], tracked: { label: string; dyns: number[]; from: number; sizes: number[] }[]): Record<string, any> {
   const hist = w.hist, last = hist[hist.length - 1];
   const S = series(hist);
   const finalStrat: Record<string, number> = {};

@@ -1,0 +1,23 @@
+# Builds the page and publishes it to GitHub Pages on every push to main.
+# Once, in the repo's Settings > Pages: set Source to "GitHub Actions".
+name: Page
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  page:
+    if: ${{ !github.event.repository.private }} # the free plan has no Pages for private repos
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node good-vs-evil/test-web.ts
+      - run: node build.ts
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

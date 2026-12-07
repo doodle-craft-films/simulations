@@ -1,8 +1,7 @@
 // sim.ts - the "Good vs Evil" island. One household per land cell; every year each household plays a
 // sharing game with its 8 neighbours, farms the free land around it, pays to live, dies (hunger / old age)
 // and, when rich, has a child who settles a free cell next door. Deterministic: same seed = same history.
-import { serialize, deserialize } from 'node:v8';
-
+// No imports: the same file runs in Node (run.ts) and in the browser (web.ts).
 
 export const EMPTY = 0, SAINT = 1, THIEF = 2, MIRROR = 3, GRUDGER = 4, FORGIVER = 5;
 export const NAMES = ['EMPTY', 'SAINT', 'THIEF', 'MIRROR', 'GRUDGER', 'FORGIVER'];
@@ -33,20 +32,25 @@ export const DEFAULTS: Params = {
 };
 
 // ---------- seeded PRNG (sfc32) ----------
-export function makeRng(seed: number): () => number {
-  let a = 0x9e3779b9 ^ seed, b = 0x243f6a88 + seed * 7, c = 0xb7e15162 ^ (seed * 13), d = 1;
-  const next = () => {
-    a |= 0; b |= 0; c |= 0; d |= 0;
-    const t = (((a + b) | 0) + d) | 0;
-    d = (d + 1) | 0;
-    a = b ^ (b >>> 9);
-    b = (c + (c << 3)) | 0;
-    c = (c << 21) | (c >>> 11);
-    c = (c + t) | 0;
-    return (t >>> 0) / 4294967296;
-  };
+export type Rng = (() => number) & { state: () => number[] };
+export function makeRng(seed: number): Rng {
+  const next = rngFrom([0x9e3779b9 ^ seed, 0x243f6a88 + seed * 7, 0xb7e15162 ^ (seed * 13), 1]);
   for (let i = 0; i < 20; i++) next();
   return next;
+}
+// continue a generator from a saved state (rng.state()). The state is an Int32Array because browsers are much faster with it.
+export function rngFrom(state: number[]): Rng {
+  const s = Int32Array.from(state, (x) => x | 0);
+  const next = () => {
+    const a = s[0], b = s[1], c = s[2], d = s[3];
+    const t = (((a + b) | 0) + d) | 0;
+    s[3] = (d + 1) | 0;
+    s[0] = b ^ (b >>> 9);
+    s[1] = (c + (c << 3)) | 0;
+    s[2] = (((c << 21) | (c >>> 11)) + t) | 0;
+    return (t >>> 0) / 4294967296;
+  };
+  return Object.assign(next, { state: () => [...s] });
 }
 
 // ---------- the island ----------
@@ -433,14 +437,5 @@ export function finish(w: World) {
   }
 }
 
-// ---------- save / restore the full state (for branching histories) ----------
-export function snapshot(w: World): Buffer {
-  const { rnd, ...rest } = w;
-  return serialize(rest);
-}
-export function restore(buf: Buffer, seed: number): World {
-  const o = deserialize(buf) as World;
-  o.rnd = makeRng(seed); o.seed = seed;
-  return o;
-}
+// start a new stream of random numbers (the story does this at every intervention, so each can be replayed)
 export function reseed(w: World, seed: number) { w.rnd = makeRng(seed); w.seed = seed; }
