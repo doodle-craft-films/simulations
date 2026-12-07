@@ -1,0 +1,153 @@
+{
+ "exp": "STORY",
+ "variant": "branch-2",
+ "runs": 100,
+ "note": "story branch branch-2",
+ "finalPop": {
+  "median": 2928,
+  "p10": 2891,
+  "p90": 2971,
+  "n": 100
+ },
+ "finalTotalWealth": {
+  "median": 15936,
+  "p10": 15680,
+  "p90": 16418,
+  "n": 100
+ },
+ "strategies": {
+  "SAINT": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 100,
+   "extinctYear": {
+    "median": 327
+   },
+   "leaderRuns": 0
+  },
+  "THIEF": {
+   "final": {
+    "median": 2928,
+    "p10": 2891,
+    "p90": 2971,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 100
+  },
+  "MIRROR": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "GRUDGER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "FORGIVER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  }
+ },
+ "emptyIsland": 0,
+ "drops": [
+  {
+   "label": "10 saints scattered",
+   "from": 445,
+   "alive10": 0,
+   "alive50": 0,
+   "alive100": 0,
+   "alive300": 0,
+   "aliveEnd": 0,
+   "peak": {
+    "median": 0,
+    "p90": 0,
+    "max": 2
+   },
+   "goneYear": {
+    "median": 445
+   }
+  }
+ ],
+ "saintsGone": {
+  "runs": 100,
+  "year": {
+   "median": 327,
+   "p10": 327,
+   "p90": 327,
+   "n": 100
+  }
+ },
+ "thievesOutnumberSaints": {
+  "median": 231,
+  "p10": 231,
+  "p90": 231,
+  "n": 100
+ },
+ "collapses": {
+  "median": 1,
+  "anyRuns": 100
+ },
+ "leaderChanges": {
+  "median": 1,
+  "p10": 1,
+  "p90": 1,
+  "n": 100
+ },
+ "thiefSurges": {
+  "median": 1,
+  "max": 1
+ },
+ "richestEverStrat": {
+  "SAINT": 0,
+  "THIEF": 100,
+  "MIRROR": 0,
+  "GRUDGER": 0,
+  "FORGIVER": 0
+ },
+ "representative": {
+  "key": "final.pop",
+  "median": 2928,
+  "seed": 20,
+  "value": 2928
+ },
+ "ms": {
+  "median": 16,
+  "p10": 14,
+  "p90": 34,
+  "n": 100
+ }
+}

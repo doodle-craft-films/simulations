@@ -1,0 +1,153 @@
+{
+ "exp": "E1",
+ "variant": "one-thief",
+ "runs": 100,
+ "note": "20 saints land; in year 100 the youngest household nearest the centre is born a THIEF",
+ "finalPop": {
+  "median": 2929,
+  "p10": 2896,
+  "p90": 2969,
+  "n": 100
+ },
+ "finalTotalWealth": {
+  "median": 15980,
+  "p10": 15687,
+  "p90": 16352,
+  "n": 100
+ },
+ "strategies": {
+  "SAINT": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 100,
+   "extinctYear": {
+    "median": 359
+   },
+   "leaderRuns": 0
+  },
+  "THIEF": {
+   "final": {
+    "median": 2929,
+    "p10": 2896,
+    "p90": 2969,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 100
+  },
+  "MIRROR": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "GRUDGER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "FORGIVER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  }
+ },
+ "emptyIsland": 0,
+ "drops": [
+  {
+   "label": "one thief is born",
+   "from": 100,
+   "alive10": 100,
+   "alive50": 100,
+   "alive100": 100,
+   "alive300": 100,
+   "aliveEnd": 100,
+   "peak": {
+    "median": 3026,
+    "p90": 3040,
+    "max": 3065
+   },
+   "goneYear": {
+    "median": null
+   }
+  }
+ ],
+ "saintsGone": {
+  "runs": 100,
+  "year": {
+   "median": 359,
+   "p10": 348,
+   "p90": 376,
+   "n": 100
+  }
+ },
+ "thievesOutnumberSaints": {
+  "median": 267,
+  "p10": 258,
+  "p90": 276,
+  "n": 100
+ },
+ "collapses": {
+  "median": 1,
+  "anyRuns": 100
+ },
+ "leaderChanges": {
+  "median": 1,
+  "p10": 1,
+  "p90": 1,
+  "n": 100
+ },
+ "thiefSurges": {
+  "median": 1,
+  "max": 1
+ },
+ "richestEverStrat": {
+  "SAINT": 0,
+  "THIEF": 100,
+  "MIRROR": 0,
+  "GRUDGER": 0,
+  "FORGIVER": 0
+ },
+ "representative": {
+  "key": "saintsGoneYear",
+  "median": 359,
+  "seed": 1,
+  "value": 359
+ },
+ "ms": {
+  "median": 1130,
+  "p10": 1106,
+  "p90": 1184,
+  "n": 100
+ }
+}

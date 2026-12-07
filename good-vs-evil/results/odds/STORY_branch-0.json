@@ -1,0 +1,153 @@
+{
+ "exp": "STORY",
+ "variant": "branch-0",
+ "runs": 100,
+ "note": "story branch branch-0",
+ "finalPop": {
+  "median": 2926,
+  "p10": 2897,
+  "p90": 2959,
+  "n": 100
+ },
+ "finalTotalWealth": {
+  "median": 15942,
+  "p10": 15609,
+  "p90": 16299,
+  "n": 100
+ },
+ "strategies": {
+  "SAINT": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 100,
+   "extinctYear": {
+    "median": 324
+   },
+   "leaderRuns": 0
+  },
+  "THIEF": {
+   "final": {
+    "median": 2926,
+    "p10": 2897,
+    "p90": 2959,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 100
+  },
+  "MIRROR": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "GRUDGER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "FORGIVER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  }
+ },
+ "emptyIsland": 0,
+ "drops": [
+  {
+   "label": "Greg is born a thief",
+   "from": 60,
+   "alive10": 100,
+   "alive50": 100,
+   "alive100": 100,
+   "alive300": 100,
+   "aliveEnd": 100,
+   "peak": {
+    "median": 3014,
+    "p90": 3033,
+    "max": 3050
+   },
+   "goneYear": {
+    "median": null
+   }
+  }
+ ],
+ "saintsGone": {
+  "runs": 100,
+  "year": {
+   "median": 324,
+   "p10": 317,
+   "p90": 331,
+   "n": 100
+  }
+ },
+ "thievesOutnumberSaints": {
+  "median": 232,
+  "p10": 229,
+  "p90": 236,
+  "n": 100
+ },
+ "collapses": {
+  "median": 1,
+  "anyRuns": 100
+ },
+ "leaderChanges": {
+  "median": 1,
+  "p10": 1,
+  "p90": 1,
+  "n": 100
+ },
+ "thiefSurges": {
+  "median": 1,
+  "max": 1
+ },
+ "richestEverStrat": {
+  "SAINT": 0,
+  "THIEF": 100,
+  "MIRROR": 0,
+  "GRUDGER": 0,
+  "FORGIVER": 0
+ },
+ "representative": {
+  "key": "final.pop",
+  "median": 2926,
+  "seed": 3,
+  "value": 2926
+ },
+ "ms": {
+  "median": 469,
+  "p10": 437,
+  "p90": 547,
+  "n": 100
+ }
+}

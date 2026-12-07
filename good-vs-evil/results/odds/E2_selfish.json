@@ -1,0 +1,134 @@
+{
+ "exp": "E2",
+ "variant": "selfish",
+ "runs": 100,
+ "note": "20 thieves land at the island centre; nothing else happens",
+ "finalPop": {
+  "median": 2930,
+  "p10": 2893,
+  "p90": 2965,
+  "n": 100
+ },
+ "finalTotalWealth": {
+  "median": 15972,
+  "p10": 15604,
+  "p90": 16319,
+  "n": 100
+ },
+ "strategies": {
+  "SAINT": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "THIEF": {
+   "final": {
+    "median": 2930,
+    "p10": 2893,
+    "p90": 2965,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 100
+  },
+  "MIRROR": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "GRUDGER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "FORGIVER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  }
+ },
+ "emptyIsland": 0,
+ "saintsGone": {
+  "runs": 0,
+  "year": {
+   "median": null,
+   "p10": null,
+   "p90": null,
+   "n": 0
+  }
+ },
+ "thievesOutnumberSaints": {
+  "median": 0,
+  "p10": 0,
+  "p90": 0,
+  "n": 100
+ },
+ "collapses": {
+  "median": 1,
+  "anyRuns": 100
+ },
+ "leaderChanges": {
+  "median": 0,
+  "p10": 0,
+  "p90": 0,
+  "n": 100
+ },
+ "thiefSurges": {
+  "median": 1,
+  "max": 1
+ },
+ "richestEverStrat": {
+  "SAINT": 0,
+  "THIEF": 100,
+  "MIRROR": 0,
+  "GRUDGER": 0,
+  "FORGIVER": 0
+ },
+ "representative": {
+  "key": "final.pop",
+  "median": 2930,
+  "seed": 2,
+  "value": 2930
+ },
+ "ms": {
+  "median": 803,
+  "p10": 790,
+  "p90": 838,
+  "n": 100
+ }
+}

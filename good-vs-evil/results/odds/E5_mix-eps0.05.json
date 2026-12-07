@@ -1,0 +1,134 @@
+{
+ "exp": "E5",
+ "variant": "mix-eps0.05",
+ "runs": 100,
+ "note": "a fifth of the land settled at random, 50% mirrors 50% forgivers; mistakes 5%",
+ "finalPop": {
+  "median": 5043,
+  "p10": 5043,
+  "p90": 5043,
+  "n": 100
+ },
+ "finalTotalWealth": {
+  "median": 715280,
+  "p10": 713628,
+  "p90": 717971,
+  "n": 100
+ },
+ "strategies": {
+  "SAINT": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "THIEF": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "MIRROR": {
+   "final": {
+    "median": 27,
+    "p10": 19,
+    "p90": 40,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "GRUDGER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "FORGIVER": {
+   "final": {
+    "median": 5016,
+    "p10": 5003,
+    "p90": 5024,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 100
+  }
+ },
+ "emptyIsland": 0,
+ "saintsGone": {
+  "runs": 0,
+  "year": {
+   "median": null,
+   "p10": null,
+   "p90": null,
+   "n": 0
+  }
+ },
+ "thievesOutnumberSaints": {
+  "median": null,
+  "p10": null,
+  "p90": null,
+  "n": 0
+ },
+ "collapses": {
+  "median": 0,
+  "anyRuns": 0
+ },
+ "leaderChanges": {
+  "median": 0,
+  "p10": 0,
+  "p90": 1,
+  "n": 100
+ },
+ "thiefSurges": {
+  "median": 0,
+  "max": 0
+ },
+ "richestEverStrat": {
+  "SAINT": 0,
+  "THIEF": 0,
+  "MIRROR": 11,
+  "GRUDGER": 0,
+  "FORGIVER": 89
+ },
+ "representative": {
+  "key": "final.strat.FORGIVER",
+  "median": 5016,
+  "seed": 1,
+  "value": 5016
+ },
+ "ms": {
+  "median": 1731,
+  "p10": 1700,
+  "p90": 1784,
+  "n": 100
+ }
+}

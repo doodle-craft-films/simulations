@@ -1,0 +1,134 @@
+{
+ "exp": "E3",
+ "variant": "thieves-90",
+ "runs": 100,
+ "note": "a fifth of the land settled at random: 90% thieves, 5% mirrors, 5% grudgers",
+ "finalPop": {
+  "median": 5043,
+  "p10": 5043,
+  "p90": 5043,
+  "n": 100
+ },
+ "finalTotalWealth": {
+  "median": 827428,
+  "p10": 825276,
+  "p90": 829652,
+  "n": 100
+ },
+ "strategies": {
+  "SAINT": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "THIEF": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 100,
+   "extinctYear": {
+    "median": 86
+   },
+   "leaderRuns": 0
+  },
+  "MIRROR": {
+   "final": {
+    "median": 2554,
+    "p10": 2072,
+    "p90": 2881,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 54
+  },
+  "GRUDGER": {
+   "final": {
+    "median": 2491,
+    "p10": 2166,
+    "p90": 2982,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 46
+  },
+  "FORGIVER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  }
+ },
+ "emptyIsland": 0,
+ "saintsGone": {
+  "runs": 0,
+  "year": {
+   "median": null,
+   "p10": null,
+   "p90": null,
+   "n": 0
+  }
+ },
+ "thievesOutnumberSaints": {
+  "median": 0,
+  "p10": 0,
+  "p90": 0,
+  "n": 100
+ },
+ "collapses": {
+  "median": 0,
+  "anyRuns": 0
+ },
+ "leaderChanges": {
+  "median": 1,
+  "p10": 1,
+  "p90": 2,
+  "n": 100
+ },
+ "thiefSurges": {
+  "median": 1,
+  "max": 1
+ },
+ "richestEverStrat": {
+  "SAINT": 0,
+  "THIEF": 0,
+  "MIRROR": 47,
+  "GRUDGER": 53,
+  "FORGIVER": 0
+ },
+ "representative": {
+  "key": "final.good",
+  "median": 5043,
+  "seed": 1,
+  "value": 5043
+ },
+ "ms": {
+  "median": 559,
+  "p10": 545,
+  "p90": 588,
+  "n": 100
+ }
+}

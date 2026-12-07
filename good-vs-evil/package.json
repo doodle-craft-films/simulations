@@ -1,0 +1,13 @@
+{
+  "name": "good-vs-evil-simulation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The simulation behind \"I Simulated Good vs Evil for 1,000 Years\"",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "check": "node check-video.ts",
+    "check:full": "node check-video.ts --full",
+    "story": "node run.ts story 1"
+  }
+}

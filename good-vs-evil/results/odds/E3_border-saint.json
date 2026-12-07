@@ -1,0 +1,153 @@
+{
+ "exp": "E3",
+ "variant": "border-saint",
+ "runs": 100,
+ "note": "selfish world for 300 years; in year 300 every land cell of the east half becomes a SAINT household",
+ "finalPop": {
+  "median": 2929,
+  "p10": 2892,
+  "p90": 2976,
+  "n": 100
+ },
+ "finalTotalWealth": {
+  "median": 15944,
+  "p10": 15609,
+  "p90": 16366,
+  "n": 100
+ },
+ "strategies": {
+  "SAINT": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 100,
+   "extinctYear": {
+    "median": 533
+   },
+   "leaderRuns": 0
+  },
+  "THIEF": {
+   "final": {
+    "median": 2929,
+    "p10": 2892,
+    "p90": 2976,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 100
+  },
+  "MIRROR": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "GRUDGER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "FORGIVER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  }
+ },
+ "emptyIsland": 0,
+ "drops": [
+  {
+   "label": "east half becomes SAINT",
+   "from": 300,
+   "alive10": 100,
+   "alive50": 100,
+   "alive100": 100,
+   "alive300": 0,
+   "aliveEnd": 0,
+   "peak": {
+    "median": 2663,
+    "p90": 2670,
+    "max": 2678
+   },
+   "goneYear": {
+    "median": 533
+   }
+  }
+ ],
+ "saintsGone": {
+  "runs": 100,
+  "year": {
+   "median": 533,
+   "p10": 529,
+   "p90": 537,
+   "n": 100
+  }
+ },
+ "thievesOutnumberSaints": {
+  "median": 0,
+  "p10": 0,
+  "p90": 0,
+  "n": 100
+ },
+ "collapses": {
+  "median": 2,
+  "anyRuns": 100
+ },
+ "leaderChanges": {
+  "median": 2,
+  "p10": 2,
+  "p90": 2,
+  "n": 100
+ },
+ "thiefSurges": {
+  "median": 1,
+  "max": 1
+ },
+ "richestEverStrat": {
+  "SAINT": 0,
+  "THIEF": 100,
+  "MIRROR": 0,
+  "GRUDGER": 0,
+  "FORGIVER": 0
+ },
+ "representative": {
+  "key": "final.strat.SAINT",
+  "median": 0,
+  "seed": 1,
+  "value": 0
+ },
+ "ms": {
+  "median": 831,
+  "p10": 720,
+  "p90": 928,
+  "n": 100
+ }
+}

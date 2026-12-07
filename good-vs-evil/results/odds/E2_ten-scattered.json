@@ -1,0 +1,153 @@
+{
+ "exp": "E2",
+ "variant": "ten-scattered",
+ "runs": 100,
+ "note": "selfish world; in year 300 the god drops 10 saints at random places",
+ "finalPop": {
+  "median": 2939,
+  "p10": 2887,
+  "p90": 2979,
+  "n": 100
+ },
+ "finalTotalWealth": {
+  "median": 16025,
+  "p10": 15655,
+  "p90": 16394,
+  "n": 100
+ },
+ "strategies": {
+  "SAINT": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 20,
+   "extinctYear": {
+    "median": 301
+   },
+   "leaderRuns": 0
+  },
+  "THIEF": {
+   "final": {
+    "median": 2939,
+    "p10": 2887,
+    "p90": 2979,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 100
+  },
+  "MIRROR": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "GRUDGER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "FORGIVER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  }
+ },
+ "emptyIsland": 0,
+ "drops": [
+  {
+   "label": "10 scattered saints",
+   "from": 300,
+   "alive10": 0,
+   "alive50": 0,
+   "alive100": 0,
+   "alive300": 0,
+   "aliveEnd": 0,
+   "peak": {
+    "median": 0,
+    "p90": 1,
+    "max": 3
+   },
+   "goneYear": {
+    "median": 300
+   }
+  }
+ ],
+ "saintsGone": {
+  "runs": 20,
+  "year": {
+   "median": 301,
+   "p10": 301,
+   "p90": 302,
+   "n": 20
+  }
+ },
+ "thievesOutnumberSaints": {
+  "median": 0,
+  "p10": 0,
+  "p90": 0,
+  "n": 100
+ },
+ "collapses": {
+  "median": 1,
+  "anyRuns": 100
+ },
+ "leaderChanges": {
+  "median": 0,
+  "p10": 0,
+  "p90": 0,
+  "n": 100
+ },
+ "thiefSurges": {
+  "median": 1,
+  "max": 1
+ },
+ "richestEverStrat": {
+  "SAINT": 0,
+  "THIEF": 100,
+  "MIRROR": 0,
+  "GRUDGER": 0,
+  "FORGIVER": 0
+ },
+ "representative": {
+  "key": "dropAlive100",
+  "median": 0,
+  "seed": 1,
+  "value": 0
+ },
+ "ms": {
+  "median": 537,
+  "p10": 526,
+  "p90": 571,
+  "n": 100
+ }
+}

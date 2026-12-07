@@ -1,0 +1,134 @@
+{
+ "exp": "STORY",
+ "variant": "branch-5",
+ "runs": 100,
+ "note": "story branch branch-5",
+ "finalPop": {
+  "median": 5043,
+  "p10": 5043,
+  "p90": 5043,
+  "n": 100
+ },
+ "finalTotalWealth": {
+  "median": 622848,
+  "p10": 553267,
+  "p90": 681904,
+  "n": 100
+ },
+ "strategies": {
+  "SAINT": {
+   "final": {
+    "median": 1116,
+    "p10": 402,
+    "p90": 1854,
+    "n": 100
+   },
+   "extinctRuns": 100,
+   "extinctYear": {
+    "median": 327
+   },
+   "leaderRuns": 8
+  },
+  "THIEF": {
+   "final": {
+    "median": 29,
+    "p10": 0,
+    "p90": 163,
+    "n": 100
+   },
+   "extinctRuns": 100,
+   "extinctYear": {
+    "median": 629
+   },
+   "leaderRuns": 0
+  },
+  "MIRROR": {
+   "final": {
+    "median": 1991,
+    "p10": 1428,
+    "p90": 2902,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 60
+  },
+  "GRUDGER": {
+   "final": {
+    "median": 284,
+    "p10": 58,
+    "p90": 593,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "FORGIVER": {
+   "final": {
+    "median": 1497,
+    "p10": 759,
+    "p90": 2509,
+    "n": 100
+   },
+   "extinctRuns": 40,
+   "extinctYear": {
+    "median": 682
+   },
+   "leaderRuns": 32
+  }
+ },
+ "emptyIsland": 0,
+ "saintsGone": {
+  "runs": 100,
+  "year": {
+   "median": 327,
+   "p10": 327,
+   "p90": 327,
+   "n": 100
+  }
+ },
+ "thievesOutnumberSaints": {
+  "median": 231,
+  "p10": 231,
+  "p90": 231,
+  "n": 100
+ },
+ "collapses": {
+  "median": 1,
+  "anyRuns": 100
+ },
+ "leaderChanges": {
+  "median": 2,
+  "p10": 2,
+  "p90": 3,
+  "n": 100
+ },
+ "thiefSurges": {
+  "median": 1,
+  "max": 1
+ },
+ "richestEverStrat": {
+  "SAINT": 0,
+  "THIEF": 100,
+  "MIRROR": 0,
+  "GRUDGER": 0,
+  "FORGIVER": 0
+ },
+ "representative": {
+  "key": "final.pop",
+  "median": 5043,
+  "seed": 1,
+  "value": 5043
+ },
+ "ms": {
+  "median": 1051,
+  "p10": 1022,
+  "p90": 1117,
+  "n": 100
+ }
+}

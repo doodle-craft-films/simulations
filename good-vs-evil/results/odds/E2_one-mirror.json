@@ -1,0 +1,153 @@
+{
+ "exp": "E2",
+ "variant": "one-mirror",
+ "runs": 100,
+ "note": "selfish world; in year 300 the god drops 1 mirror at the centre",
+ "finalPop": {
+  "median": 2944,
+  "p10": 2899,
+  "p90": 5043,
+  "n": 100
+ },
+ "finalTotalWealth": {
+  "median": 16110,
+  "p10": 15646,
+  "p90": 831606,
+  "n": 100
+ },
+ "strategies": {
+  "SAINT": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "THIEF": {
+   "final": {
+    "median": 2924,
+    "p10": 0,
+    "p90": 2964,
+    "n": 100
+   },
+   "extinctRuns": 20,
+   "extinctYear": {
+    "median": 450
+   },
+   "leaderRuns": 80
+  },
+  "MIRROR": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 5043,
+    "n": 100
+   },
+   "extinctRuns": 51,
+   "extinctYear": {
+    "median": 301
+   },
+   "leaderRuns": 20
+  },
+  "GRUDGER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  },
+  "FORGIVER": {
+   "final": {
+    "median": 0,
+    "p10": 0,
+    "p90": 0,
+    "n": 100
+   },
+   "extinctRuns": 0,
+   "extinctYear": {
+    "median": null
+   },
+   "leaderRuns": 0
+  }
+ },
+ "emptyIsland": 0,
+ "drops": [
+  {
+   "label": "1 mirror dropped",
+   "from": 300,
+   "alive10": 20,
+   "alive50": 20,
+   "alive100": 20,
+   "alive300": 20,
+   "aliveEnd": 20,
+   "peak": {
+    "median": 1,
+    "p90": 5043,
+    "max": 5043
+   },
+   "goneYear": {
+    "median": 301
+   }
+  }
+ ],
+ "saintsGone": {
+  "runs": 0,
+  "year": {
+   "median": null,
+   "p10": null,
+   "p90": null,
+   "n": 0
+  }
+ },
+ "thievesOutnumberSaints": {
+  "median": 0,
+  "p10": 0,
+  "p90": 0,
+  "n": 100
+ },
+ "collapses": {
+  "median": 1,
+  "anyRuns": 100
+ },
+ "leaderChanges": {
+  "median": 0,
+  "p10": 0,
+  "p90": 1,
+  "n": 100
+ },
+ "thiefSurges": {
+  "median": 1,
+  "max": 1
+ },
+ "richestEverStrat": {
+  "SAINT": 0,
+  "THIEF": 80,
+  "MIRROR": 20,
+  "GRUDGER": 0,
+  "FORGIVER": 0
+ },
+ "representative": {
+  "key": "final.strat.MIRROR",
+  "median": 0,
+  "seed": 1,
+  "value": 0
+ },
+ "ms": {
+  "median": 541,
+  "p10": 530,
+  "p90": 668,
+  "n": 100
+ }
+}
