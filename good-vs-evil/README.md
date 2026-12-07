@@ -6,6 +6,8 @@ The simulation behind my video "I Simulated Good vs Evil for 1,000 Years".
 
 Every plot of land is one family. Yellow = Saint, red = Thief, blue = Mirror, purple = Grudger, green = Forgiver.
 
+**[Play it in your browser](https://doodle-craft-films.github.io/simulations/#good-vs-evil)**: jump to any year, change the rules, drop people in.
+
 ## Check it yourself
 
 You need [Node.js](https://nodejs.org) 22.18 or newer. There is nothing to install.

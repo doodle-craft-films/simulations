@@ -8,6 +8,8 @@ The code behind the simulations in my videos. One folder per video, each runs on
 
 ## Play them
 
+**[doodle-craft-films.github.io/simulations](https://doodle-craft-films.github.io/simulations/)**
+
 The page runs every simulation here in your browser: watch it, jump to any year, change the rules, drop people in, and share
 the history you made. To run it on your computer you need [Node.js](https://nodejs.org) 22.18 or newer, and nothing else:
 
