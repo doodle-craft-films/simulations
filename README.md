@@ -1,6 +1,6 @@
 <a href="https://doodle-craft-films.github.io/simulations/"><img src="site/play-banner.png" alt="Simulations: play it live" width="100%"></a>
 
-The code behind the simulations in my videos. One folder per video, each runs on its own.
+The code behind the simulations on my channel, **Doodle Craft Films**. One folder per video, each runs on its own.
 
 | | |
 |---|---|

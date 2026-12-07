@@ -1,6 +1,6 @@
 <a href="https://doodle-craft-films.github.io/simulations/#good-vs-evil"><img src="results/play-banner.png" alt="Good vs Evil: play it live" width="100%"></a>
 
-The simulation behind my video "I Simulated Good vs Evil for 1,000 Years".
+The simulation behind my video "I Simulated Good vs Evil for 1,000 Years", on my channel **Doodle Craft Films**.
 
 ![1,100 years of the island](results/story/timelapse.gif)
 

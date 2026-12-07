@@ -47,7 +47,7 @@ export async function build() {
     module(`${id}/web.ts`);
     if (fs.existsSync(path.join(ROOT, id, 'web'))) fs.cpSync(path.join(ROOT, id, 'web'), path.join(OUT, id, 'web'), { recursive: true });
   }
-  for (const f of ['index.html', 'style.css']) write(f, fs.readFileSync(path.join(ROOT, 'site', f)));
+  for (const f of ['index.html', 'style.css', 'play-banner.png']) write(f, fs.readFileSync(path.join(ROOT, 'site', f)));
   write('sims.json', JSON.stringify(sims, null, 1));
   write('.nojekyll', '');
   return sims.map((s) => s.title);
@@ -57,7 +57,7 @@ if (process.argv[1] === import.meta.filename) {
   console.log(`_site: ${(await build()).join(', ')}`);
   const i = process.argv.indexOf('--serve');
   if (i > 0) {
-    const port = Number(process.argv[i + 1] ?? 4173), types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp' };
+    const port = Number(process.argv[i + 1] ?? 4173), types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
     http.createServer(async (q, r) => {
       try {
         const p = path.normalize(decodeURIComponent(new URL(q.url!, 'http://x').pathname));

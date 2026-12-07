@@ -2,6 +2,8 @@
 import { MAX_YEAR, Timeline } from './timeline.ts';
 import type { Edit, Frame, Info, Moment, Painter, Sim, View, World } from './types.ts';
 
+const CHANNEL = 'Doodle Craft Films';
+
 type Entry = { id: string; title: string; tagline: string };
 type Link = { id: string; world?: string; seed?: number; year?: number; off: number[]; edits: Edit[] };
 
@@ -79,13 +81,13 @@ function valid(sim: Sim, world: World, painter: Painter, l: Link): Pick<Link, 'o
 // ---------- the list ----------
 let stop = () => {};
 async function home(sims: Entry[]) {
-  document.title = 'Simulations';
+  document.title = `Simulations | ${CHANNEL}`;
   const posters = sims.map((s) => {
     const cv = h('canvas', { 'aria-hidden': 'true' });
     return { s, cv, el: h('a', { href: `#${s.id}`, style: 'text-decoration:none;color:inherit', cls: 'sh' }, h('div', { cls: 'cut poster' }, cv,
       h('div', {}, h('h2', {}, s.title), h('p', {}, s.tagline), h('span', { cls: 'btn gold cut' }, icon(I.play), 'Play')))) };
   });
-  app.replaceChildren(h('main', { cls: 'home' }, h('h1', {}, 'Simulations'), h('p', {}, 'The worlds from my videos, running in your browser. Watch them, then break them.'), h('div', { cls: 'posters' }, ...posters.map((p) => p.el))));
+  app.replaceChildren(h('main', { cls: 'home' }, h('div', { cls: 'brand cut' }, CHANNEL), h('h1', {}, 'Simulations'), h('p', {}, 'The worlds from my videos, running in your browser. Watch them, then break them.'), h('div', { cls: 'posters' }, ...posters.map((p) => p.el))));
   let live = true;
   stop = () => { live = false; };
   for (const { s, cv } of posters) load(s.id).then((sim) => {
@@ -110,7 +112,7 @@ const SPEEDS: [string, number][] = [['Slow', 4], ['Normal', 14], ['Fast', 60]], 
 
 async function play(entry: Entry, link: Link) {
   const sim = await load(entry.id), painter = sim.painter();
-  document.title = `${sim.title} - Simulations`;
+  document.title = `${sim.title} | ${CHANNEL}`;
   const kind = (id: number) => sim.kinds.find((k) => k.id === id)!, pic = (id: number) => `${entry.id}/${kind(id).pic}`;
   const [MW] = painter.size, [bx0, by0, bx1, by1] = painter.box, X0 = (bx0 + bx1) / 2, Y0 = (by0 + by1) / 2, cellXY = (c: number): [number, number] => [(c % MW) + 0.5, Math.floor(c / MW) + 0.5];
 
@@ -135,16 +137,16 @@ async function play(entry: Entry, link: Link) {
   const speeds = h('div', { cls: 'seg', role: 'group', 'aria-label': 'Speed' }, ...SPEEDS.map(([n], i) => h('button', { onclick: () => { speed = i; sync(); } }, n)));
   const track = h('div', { cls: 'track' }, chart), pane = h('div', { cls: 'pane', role: 'tabpanel' });
   const tabs = h('div', { cls: 'tabs', role: 'tablist' }, ...[['people', 'Play god'], ['rules', 'Rules'], ['world', 'Story']].map(([id, n]) => h('button', { role: 'tab', 'data-tab': id, onclick: () => { tab = id; panel(); } }, n)));
-  const about = h('dialog', { onclick: (e: Event) => { if (e.target === about) about.close(); } }, h('div', { cls: 'cut' }, h('h2', {}, sim.title), h('ol', {}, ...sim.about.map((a) => h('li', {}, a))),
+  const about = h('dialog', { onclick: (e: Event) => { if (e.target === about) about.close(); } }, h('div', { cls: 'cut' }, h('h2', {}, sim.title), h('p', { style: 'color:var(--gold);margin-top:-8px' }, `A simulation by ${CHANNEL}`), h('ol', {}, ...sim.about.map((a) => h('li', {}, a))),
     h('div', { cls: 'who' }, ...sim.kinds.flatMap((k) => [h('b', { style: `background:${k.color};color:${k.ink}` }, k.name), h('span', {}, k.says)])),
     h('div', { cls: 'row' }, sim.video ? h('a', { href: sim.video, target: '_blank', rel: 'noopener' }, 'Watch the video') : h('span'), h('button', { cls: 'btn gold cut', onclick: () => about.close() }, 'Got it'))));
   app.replaceChildren(h('main', { cls: 'play' },
     h('div', { cls: 'map' }, map, hud,
-      h('div', { cls: 'corner sh' }, h('a', { cls: 'btn cut back', href: '#', style: 'text-decoration:none;color:inherit' }, 'Simulations'), h('button', { cls: 'btn cut', onclick: () => about.showModal() }, 'How it works'), h('button', { cls: 'btn gold cut', onclick: share }, 'Share')),
+      h('div', { cls: 'corner sh' }, h('a', { cls: 'btn cut back', href: '#', style: 'text-decoration:none;color:inherit', title: 'All simulations' }, CHANNEL), h('button', { cls: 'btn cut', onclick: () => about.showModal() }, 'How it works'), h('button', { cls: 'btn gold cut', onclick: share }, 'Share')),
       h('div', { cls: 'zoom sh' }, h('button', { cls: 'btn cut', 'aria-label': 'Zoom in', onclick: () => zoomBy(1.6) }, '+'), h('button', { cls: 'btn cut', 'aria-label': 'Zoom out', onclick: () => zoomBy(1 / 1.6) }, '−')),
       bannerEl, infoEl, busy),
     h('section', { cls: 'time', 'aria-label': 'Timeline' }, h('div', { cls: 'ctrl' }, playBtn, prev, next, more, speeds, facts), track),
-    h('aside', { cls: 'side' }, tabs, pane), about));
+    h('aside', { cls: 'side' }, h('a', { cls: 'bar', href: '#', title: 'All simulations' }, h('b', {}, CHANNEL), h('span', {}, 'All simulations')), tabs, pane), about));
 
   // ---- opening a world
   function open(w: World, s: number, l?: Pick<Link, 'off' | 'edits'>, at?: number) {
