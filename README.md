@@ -1,4 +1,4 @@
-# Simulations
+<a href="https://doodle-craft-films.github.io/simulations/"><img src="site/play-banner.png" alt="Simulations: play it live" width="100%"></a>
 
 The code behind the simulations in my videos. One folder per video, each runs on its own.
 
@@ -8,9 +8,7 @@ The code behind the simulations in my videos. One folder per video, each runs on
 
 ## Play them
 
-**[doodle-craft-films.github.io/simulations](https://doodle-craft-films.github.io/simulations/)**
-
-The page runs every simulation here in your browser: watch it, jump to any year, change the rules, drop people in, and share
+[The page](https://doodle-craft-films.github.io/simulations/) runs every simulation here in your browser: watch it, jump to any year, change the rules, drop people in, and share
 the history you made. To run it on your computer you need [Node.js](https://nodejs.org) 22.18 or newer, and nothing else:
 
 ```bash

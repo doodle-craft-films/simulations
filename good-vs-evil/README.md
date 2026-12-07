@@ -1,12 +1,10 @@
-# Good vs Evil, 1,000 years
+<a href="https://doodle-craft-films.github.io/simulations/#good-vs-evil"><img src="results/play-banner.png" alt="Good vs Evil: play it live" width="100%"></a>
 
 The simulation behind my video "I Simulated Good vs Evil for 1,000 Years".
 
 ![1,100 years of the island](results/story/timelapse.gif)
 
 Every plot of land is one family. Yellow = Saint, red = Thief, blue = Mirror, purple = Grudger, green = Forgiver.
-
-**[Play it in your browser](https://doodle-craft-films.github.io/simulations/#good-vs-evil)**: jump to any year, change the rules, drop people in.
 
 ## Check it yourself
 
