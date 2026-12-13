@@ -7,13 +7,14 @@ import http from 'node:http';
 import path from 'node:path';
 import { stripTypeScriptTypes } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import type { Sim } from './site/types.ts';
+import type { Page, Sim } from './site/types.ts';
 
 const ROOT = import.meta.dirname, OUT = path.join(ROOT, '_site');
 const bad = (why: string): never => { throw new Error(why); };
 
-function check(id: string, s: Sim) {
+function check(id: string, s: Sim | Page) {
   if (!s?.title || !s.tagline) bad(`${id}/web.ts: the default export needs a title and a tagline`);
+  if ('page' in s) return;
   if (!s.worlds?.length) bad(`${id}/web.ts: no worlds`);
   for (const k of s.kinds) if (k.pic && !fs.existsSync(path.join(ROOT, id, k.pic))) bad(`${id}/web.ts: ${k.name} needs ${id}/${k.pic}`);
   for (const w of s.worlds) for (const m of w.moments) if (m.year > w.until) bad(`${id}/web.ts: "${m.title}" is after the end of "${w.name}"`);
@@ -24,7 +25,7 @@ export async function build() {
   const sims = [];
   for (const id of ids) {
     const file = path.join(ROOT, id, 'web.ts');
-    const { default: s } = (await import(`${pathToFileURL(file)}?t=${fs.statSync(file).mtimeMs}`)) as { default: Sim };
+    const { default: s } = (await import(`${pathToFileURL(file)}?t=${fs.statSync(file).mtimeMs}`)) as { default: Sim | Page };
     check(id, s);
     sims.push({ id, title: s.title, tagline: s.tagline });
   }

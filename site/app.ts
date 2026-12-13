@@ -1,6 +1,7 @@
 // app.ts - the page: the list of simulations and the player. It knows nothing about any simulation; see types.ts.
 import { MAX_YEAR, Timeline } from './timeline.ts';
-import type { Edit, Frame, Info, Moment, Painter, Sim, View, World } from './types.ts';
+import { I, calm, clamp, fit, h, icon, num, say } from './ui.ts';
+import type { Edit, Frame, Info, Moment, Page, Painter, Sim, View, World } from './types.ts';
 
 const CHANNEL = 'Doodle Craft Films';
 
@@ -8,41 +9,9 @@ type Entry = { id: string; title: string; tagline: string };
 type Link = { id: string; world?: string; seed?: number; year?: number; off: number[]; edits: Edit[] };
 
 // ---------- small helpers ----------
-type Props = Record<string, unknown>;
-function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props = {}, ...kids: (Node | string | null | false)[]): HTMLElementTagNameMap[K] {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) {
-    if (v === undefined || v === false || v === null) continue;
-    if (k.startsWith('on')) el.addEventListener(k.slice(2), v as EventListener);
-    else if (k === 'style') el.style.cssText = v as string;
-    else el.setAttribute(k === 'cls' ? 'class' : k, v === true ? '' : String(v));
-  }
-  for (const c of kids) if (c) el.append(c);
-  return el;
-}
-const icon = (d: string) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.append(p); return s; };
-const I = {
-  play: 'M6 3l15 9-15 9z', pause: 'M5 3h5v18H5zM14 3h5v18h-5z', prev: 'M4 3h4v18H4zM21 3v18L9 12z', next: 'M16 3h4v18h-4zM3 3l12 9-12 9z',
-  look: 'M10 2a8 8 0 1 0 4.9 14.3l5 5 2.3-2.3-5-5A8 8 0 0 0 10 2zm0 3.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z', bolt: 'M14 1L4 14h6l-2 9L19 9h-7z',
-};
-const num = (n: number) => Math.round(n).toLocaleString('en-US');
-const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const app = document.getElementById('app')!;
-const load = async (id: string) => ((await import(`../${id}/web.js`)) as { default: Sim }).default;
+const load = async (id: string) => ((await import(`../${id}/web.js`)) as { default: Sim | Page }).default;
 
-/** a short message at the bottom, with one thing to click if needed */
-function say(text: string, act?: [string, () => void]) {
-  document.querySelector('.toast')?.remove();
-  const el = h('div', { cls: 'toast cut', role: 'status' }, text, act ? h('button', { onclick: () => { el.remove(); act[1](); } }, act[0]) : null);
-  document.body.append(el); setTimeout(() => el.remove(), act ? 7000 : 2600);
-}
-/** a canvas that always has as many pixels as the screen shows */
-function fit(cv: HTMLCanvasElement) {
-  const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), w = Math.max(1, Math.round(r.width * d)), hh = Math.max(1, Math.round(r.height * d));
-  if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; return true; }
-  return false;
-}
 /** the whole island in a w x hh picture, with `top` pixels kept free */
 const whole = (p: Painter, w: number, hh: number, top = 0, pad = 0.9): View => {
   const [x0, y0, x1, y1] = p.box, s = Math.min(w / (x1 - x0), (hh - top) / (y1 - y0 + 1)) * pad;
@@ -91,6 +60,10 @@ async function home(sims: Entry[]) {
   let live = true;
   stop = () => { live = false; };
   for (const { s, cv } of posters) load(s.id).then((sim) => {
+    if ('page' in sim) {
+      const t0 = performance.now(), draw = (now: number) => { if (!live) return; fit(cv); sim.poster(cv.getContext('2d')!, cv.width, cv.height, calm.matches ? 30 : (now - t0) / 1000); if (!calm.matches) requestAnimationFrame(draw); };
+      requestAnimationFrame(draw); return;
+    }
     const world = sim.worlds[0], t = new Timeline(sim.open(world, world.seed), world), painter = sim.painter(), ctx = cv.getContext('2d')!;
     let y = 0, before = 0;
     const tick = (now: number) => {
@@ -111,8 +84,10 @@ async function home(sims: Entry[]) {
 const SPEEDS: [string, number][] = [['Slow', 4], ['Normal', 14], ['Fast', 60]], AMOUNTS = [1, 10, 100];
 
 async function play(entry: Entry, link: Link) {
-  const sim = await load(entry.id), painter = sim.painter();
+  const sim = await load(entry.id);
   document.title = `${sim.title} | ${CHANNEL}`;
+  if ('page' in sim) { stop = sim.page(app, { channel: CHANNEL, id: entry.id, query: new URLSearchParams(location.hash.split('?')[1] ?? '') }); return; }
+  const painter = sim.painter();
   const kind = (id: number) => sim.kinds.find((k) => k.id === id)!, pic = (id: number) => `${entry.id}/${kind(id).pic}`;
   const [MW] = painter.size, [bx0, by0, bx1, by1] = painter.box, X0 = (bx0 + bx1) / 2, Y0 = (by0 + by1) / 2, cellXY = (c: number): [number, number] => [(c % MW) + 0.5, Math.floor(c / MW) + 0.5];
 

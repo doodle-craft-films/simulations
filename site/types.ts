@@ -50,3 +50,10 @@ export type Sim<S = any> = {
   open: (world: World, seed: number) => Model<S>;
   painter: () => Painter;
 };
+
+/** a simulation that is not a map of plots brings its own page (talent-vs-luck/web.ts) */
+export type Page = {
+  title: string; tagline: string;
+  poster: (ctx: CanvasRenderingContext2D, w: number, h: number, seconds: number) => void;   // the moving picture in the list
+  page: (root: HTMLElement, at: { channel: string; id: string; query: URLSearchParams }) => () => void; // returns how to stop it
+};

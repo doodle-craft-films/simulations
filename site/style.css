@@ -160,3 +160,34 @@ dialog .who b { padding: 4px 9px; font: 800 17px/1.1 var(--display); text-transf
     .poster div { grid-template-columns: 1fr; } .poster .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; }
 }
 @media (max-width: 820px) and (max-height: 620px) { .play { grid-template-rows: minmax(150px, 1fr) auto minmax(0, 30dvh); } }
+
+/* ---------- the school class ---------- */
+.school .map { background: #232a52; padding-top: 64px; display: flex; }
+.school .board { flex: 1; overflow: auto; min-height: 0; padding: 0 16px 8px; }
+.school .map .board > canvas { position: static; display: block; width: 100%; height: 100%; min-height: 540px; touch-action: auto; cursor: pointer; }
+.school.town .board > canvas { min-height: 0; cursor: default; }
+.school .life { right: 16px; left: auto; top: 72px; bottom: auto; width: min(380px, calc(100% - 32px)); max-height: calc(100% - 88px); display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; }
+.life h3 { font-size: 26px; padding-right: 30px; }
+.life p { margin: 0; font-size: 14px; }
+.life dl { display: grid; grid-template-columns: auto auto; gap: 2px 14px; justify-content: start; font-size: 14px; }
+.life dt { color: var(--soft); } .life dd { margin: 0; }
+.life ol { list-style: none; padding: 0; overflow: auto; min-height: 60px; position: relative; overscroll-behavior: contain; }
+.life li { display: grid; grid-template-columns: 24px 10px 1fr auto; gap: 8px; align-items: center; padding: 4px 0; font-size: 13.5px; font-weight: 500; }
+.life li .d { color: var(--gold); font-size: 17px; } .life li i { width: 10px; height: 10px; } .life li small { color: var(--soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+.life li.later { opacity: .3; }
+.number { width: 104px; height: 40px; background: #0b0d1d; border: 2px solid var(--line); padding: 0 10px; font: 800 18px/1 var(--display); font-variant-numeric: tabular-nums; }
+.result { display: grid; gap: 10px; } .result:empty { display: none; } .result b { color: #fff; }
+.result p { margin: 0; font-size: 14.5px; }
+.result table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.result td { padding: 4px 0; white-space: nowrap; } .result td:nth-child(2) { width: 100%; padding: 4px 10px; } .result td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.result td i { display: block; height: 12px; min-width: 2px; } .result .me td { color: var(--gold); }
+.progress { height: 14px; background: #0b0d1d; border: 2px solid var(--line); } .prog { height: 100%; width: 0; background: var(--gold); }
+.school .tabs button { font-size: 16px; white-space: nowrap; }
+.slim { display: none; }
+@media (max-width: 820px) {
+  .school .map { padding-top: 92px; } .school .board { padding: 0 6px 6px; }
+  .school .map .board > canvas { min-height: 510px; } .school.town .map .board > canvas { min-height: 0; }
+  .school .life { top: 8px; right: 8px; left: 8px; bottom: 8px; width: auto; max-width: none; max-height: none; padding: 10px 12px; z-index: 2; } .school .life dl { grid-template-columns: repeat(4, auto); font-size: 12.5px; gap: 2px 10px; }
+  .wide { display: none; } .slim { display: inline; }
+  .school .meets button { min-width: 0; padding: 0 9px; font-size: 15px; } .school .ctrl .seg:last-child { display: none; } .school .ctrl .meets { margin-left: auto; }
+}
