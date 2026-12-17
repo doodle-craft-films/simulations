@@ -142,7 +142,7 @@ const sim: Sim<Island> = {
     'Sharing costs you 2 loaves and gives your neighbour 3. Not sharing costs nothing, and you keep what they give you.',
     'Children copy their parents. Run out of bread and you starve. When a plot is free, the richest neighbour’s child gets it.',
   ],
-  video: undefined, // the YouTube link goes here, e.g. 'https://youtu.be/...'
+  video: 'https://youtu.be/IUEpJqJwj3g',
   unit: 'Year', lineLabel: 'Wealth',
   kinds, rules, worlds, full, open, painter,
 };

@@ -27,7 +27,7 @@ export async function build() {
     const file = path.join(ROOT, id, 'web.ts');
     const { default: s } = (await import(`${pathToFileURL(file)}?t=${fs.statSync(file).mtimeMs}`)) as { default: Sim | Page };
     check(id, s);
-    sims.push({ id, title: s.title, tagline: s.tagline });
+    sims.push({ id, title: s.title, tagline: s.tagline, video: s.video });
   }
   fs.rmSync(OUT, { recursive: true, force: true });
   const write = (rel: string, data: string | Buffer) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };

@@ -42,7 +42,7 @@ export type View = { ox: number; oy: number; s: number; w: number; h: number };
 
 export type Sim<S = any> = {
   title: string; tagline: string; about: string[];
-  video?: string;                       // the YouTube link; moments then link to their second
+  video?: string;                       // the YouTube link: a button on the card and on the page; moments then link to their second
   unit: string;                         // "Year"
   lineLabel: string;                    // what the white line on the timeline shows
   kinds: Kind[]; rules: Rule[]; worlds: World[];
@@ -54,6 +54,7 @@ export type Sim<S = any> = {
 /** a simulation that is not a map of plots brings its own page (talent-vs-luck/web.ts) */
 export type Page = {
   title: string; tagline: string;
+  video?: string;                       // the YouTube link: a button on the card and on the page
   poster: (ctx: CanvasRenderingContext2D, w: number, h: number, seconds: number) => void;   // the moving picture in the list
   page: (root: HTMLElement, at: { channel: string; id: string; query: URLSearchParams }) => () => void; // returns how to stop it
 };

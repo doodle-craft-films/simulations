@@ -1,11 +1,11 @@
 // app.ts - the page: the list of simulations and the player. It knows nothing about any simulation; see types.ts.
 import { MAX_YEAR, Timeline } from './timeline.ts';
-import { I, calm, clamp, fit, h, icon, num, say } from './ui.ts';
+import { I, calm, clamp, fit, h, icon, num, say, watch } from './ui.ts';
 import type { Edit, Frame, Info, Moment, Page, Painter, Sim, View, World } from './types.ts';
 
 const CHANNEL = 'Doodle Craft Films';
 
-type Entry = { id: string; title: string; tagline: string };
+type Entry = { id: string; title: string; tagline: string; video?: string };
 type Link = { id: string; world?: string; seed?: number; year?: number; off: number[]; edits: Edit[] };
 
 // ---------- small helpers ----------
@@ -53,8 +53,9 @@ async function home(sims: Entry[]) {
   document.title = `Simulations | ${CHANNEL}`;
   const posters = sims.map((s) => {
     const cv = h('canvas', { 'aria-hidden': 'true' });
-    return { s, cv, el: h('a', { href: `#${s.id}`, style: 'text-decoration:none;color:inherit', cls: 'sh' }, h('div', { cls: 'cut poster' }, cv,
-      h('div', {}, h('h2', {}, s.title), h('p', {}, s.tagline), h('span', { cls: 'btn gold cut' }, icon(I.play), 'Play')))) };
+    return { s, cv, el: h('article', { cls: 'sh' }, h('div', { cls: 'cut poster' }, cv,
+      h('div', {}, h('h2', {}, s.title), h('p', {}, s.tagline), h('span', { cls: 'go' }, h('span', { cls: 'btn gold cut' }, icon(I.play), 'Play'), s.video ? watch(s.video, 'Watch the video') : null)),
+      h('a', { cls: 'cover', href: `#${s.id}`, 'aria-label': `Play ${s.title}` }))) };
   });
   app.replaceChildren(h('main', { cls: 'home' }, h('div', { cls: 'brand cut' }, CHANNEL), h('h1', {}, 'Simulations'), h('p', {}, 'The worlds from my videos, running in your browser. Watch them, then break them.'), h('div', { cls: 'posters' }, ...posters.map((p) => p.el))));
   let live = true;
@@ -117,7 +118,7 @@ async function play(entry: Entry, link: Link) {
     h('div', { cls: 'row' }, sim.video ? h('a', { href: sim.video, target: '_blank', rel: 'noopener' }, 'Watch the video') : h('span'), h('button', { cls: 'btn gold cut', onclick: () => about.close() }, 'Got it'))));
   app.replaceChildren(h('main', { cls: 'play' },
     h('div', { cls: 'map' }, map, hud,
-      h('div', { cls: 'corner sh' }, h('a', { cls: 'btn cut back', href: '#', style: 'text-decoration:none;color:inherit', title: 'All simulations' }, CHANNEL), h('button', { cls: 'btn cut', onclick: () => about.showModal() }, 'How it works'), h('button', { cls: 'btn gold cut', onclick: share }, 'Share')),
+      h('div', { cls: 'corner sh' }, h('a', { cls: 'btn cut back', href: '#', style: 'text-decoration:none;color:inherit', title: 'All simulations' }, CHANNEL), sim.video ? watch(sim.video) : null, h('button', { cls: 'btn cut', onclick: () => about.showModal() }, 'How it works'), h('button', { cls: 'btn gold cut', onclick: share }, 'Share')),
       h('div', { cls: 'zoom sh' }, h('button', { cls: 'btn cut', 'aria-label': 'Zoom in', onclick: () => zoomBy(1.6) }, '+'), h('button', { cls: 'btn cut', 'aria-label': 'Zoom out', onclick: () => zoomBy(1 / 1.6) }, '−')),
       bannerEl, infoEl, busy),
     h('section', { cls: 'time', 'aria-label': 'Timeline' }, h('div', { cls: 'ctrl' }, playBtn, prev, next, more, speeds, facts), track),

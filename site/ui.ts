@@ -11,10 +11,13 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props = 
   for (const c of kids) if (c) el.append(c);
   return el;
 }
+/** the button to a simulation's video; `short` is what a narrow screen shows */
+export const watch = (url: string, short = 'Video') => h('a', { cls: 'btn cut watch', href: url, target: '_blank', rel: 'noopener', title: 'Watch the video on YouTube', 'aria-label': 'Watch the video on YouTube' }, icon(I.video), h('span', { cls: 'wide' }, 'Watch the video'), h('span', { cls: 'slim' }, short));
 export const icon = (d: string) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.append(p); return s; };
 export const I = {
   play: 'M6 3l15 9-15 9z', pause: 'M5 3h5v18H5zM14 3h5v18h-5z', prev: 'M4 3h4v18H4zM21 3v18L9 12z', next: 'M16 3h4v18h-4zM3 3l12 9-12 9z',
   look: 'M10 2a8 8 0 1 0 4.9 14.3l5 5 2.3-2.3-5-5A8 8 0 0 0 10 2zm0 3.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z', bolt: 'M14 1L4 14h6l-2 9L19 9h-7z',
+  video: 'M4.5 4h15A3.5 3.5 0 0 1 23 7.5v9a3.5 3.5 0 0 1-3.5 3.5h-15A3.5 3.5 0 0 1 1 16.5v-9A3.5 3.5 0 0 1 4.5 4zM9.5 8v8l7-4z',
 };
 export const num = (n: number) => Math.round(n).toLocaleString('en-US');
 export const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));

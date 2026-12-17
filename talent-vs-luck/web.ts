@@ -11,7 +11,7 @@ import type { Tally } from './count.ts';
 import { COUNT_WORKER } from './count-worker.ts';
 import { FONT, Floors, Globe, Streaks, drawGlobe } from './view.ts';
 import type { Fx, Who } from './view.ts';
-import { calm, fit, h, say } from '../site/ui.ts';
+import { calm, fit, h, say, watch } from '../site/ui.ts';
 import type { Page } from '../site/types.ts';
 
 // ---------- the look (only this page's parts; the rest is site/style.css)
@@ -86,7 +86,7 @@ const CSS = `
 .tvl .rules li b { color: #fff; }
 @media (max-width: 1100px) {
   .tvl { grid-template-columns: 1fr 1fr; grid-template-rows: auto 52vh auto 150px auto auto; height: auto; min-height: 100%; }
-  .tvl .head { grid-column: 1 / 3; flex-wrap: wrap; } .tvl .stage, .tvl .bar, .tvl .race { grid-column: 1 / 3; }
+  .tvl .head { grid-column: 1 / 3; flex-wrap: wrap; } .tvl .head h1 { flex: 1; } .tvl .head p { flex-basis: 100%; order: 3; } .tvl .stage, .tvl .bar, .tvl .race { grid-column: 1 / 3; }
   .tvl .verdict { grid-column: 1 / 3; grid-template-columns: 1fr; } .tvl .verdict h3 { grid-row: auto; }
   .tvl .pick.pa { grid-column: 1; grid-row: 6; } .tvl .pick.pb { grid-column: 2; grid-row: 6; }
   .tvl .pick { border: 0 !important; border-top: 4px solid var(--ink) !important; }
@@ -95,7 +95,7 @@ const CSS = `
 }
 @media (max-width: 640px) {
   .tvl { grid-template-columns: 1fr; grid-template-rows: auto 46vh auto 130px auto auto auto; }
-  .tvl .head { grid-column: 1; gap: 8px 12px; } .tvl .head h1 { font-size: 30px; } .tvl .head p { flex-basis: 100%; order: 3; font-size: 14px; }
+  .tvl .head { grid-column: 1; gap: 8px 12px; } .tvl .head .back { flex: 1; } .tvl .head h1 { font-size: 30px; flex: 1 1 60%; order: 1; } .tvl .head .watch { order: 2; } .tvl .head p { font-size: 14px; }
   .tvl .stage, .tvl .bar, .tvl .race, .tvl .verdict { grid-column: 1; }
   .tvl .pick.pa { grid-column: 1; grid-row: 6; } .tvl .pick.pb { grid-column: 1; grid-row: 7; }
   .tvl .plate { max-width: calc(50% - 14px); } .tvl .plate .nm, .tvl .plate .nm.long { font-size: 16px; padding: 5px 8px; white-space: normal; }
@@ -108,6 +108,7 @@ const CSS = `
 `;
 
 // ---------- small helpers
+const VIDEO = 'https://youtu.be/Vd4QIOjGAPs';
 export const money = (v: number) => v >= 1e9 ? `$${(v / 1e9).toFixed(v >= 1e10 ? 1 : 2)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(v >= 1e7 ? 1 : 2)}M` : `$${Math.round(v).toLocaleString('en-US')}`;
 const DIR = ['across', 'down'], ARROW = ['→', '↓'];
 const bits = (f: number, k: number) => (f >> (GU - 1 - k)) & 1;
@@ -203,7 +204,7 @@ const page: Page['page'] = (root, at) => {
   root.replaceChildren(h('main', { cls: 'tvl' },
     h('header', { cls: 'head' }, h('a', { cls: 'back', href: '#', title: 'All simulations' }, `← ${at.channel}`), h('h1', {}, 'Talent ', h('em', {}, 'vs'), ' Luck'),
       h('p', {}, 'Build two people, watch one of their lives, and see who ends richer more often.'),
-      h('button', { cls: 'btn cut', onclick: () => (rules.hidden = false) }, 'How it works')),
+      watch(VIDEO), h('button', { cls: 'btn cut', onclick: () => (rules.hidden = false) }, 'How it works')),
     pickA, h('div', { cls: 'stage' }, cv, plateA, plateB, vs, twin, flash, result), pickB,
     h('div', { cls: 'bar' }, playBtn, h('button', { cls: 'btn cut', title: 'Watch this life again from year 0', onclick: () => { D?.jump(0); resetLook(); setPlaying(true); } }, '↺'), speeds,
       h('button', { cls: 'btn cut', onclick: () => another() }, '🎲 Another life'), h('div', { cls: 'grow' }), windEl, yrEl),
@@ -489,5 +490,5 @@ function poster(ctx: CanvasRenderingContext2D, w: number, hh: number, seconds: n
   drawGlobe(ctx, g, D.P, D.s, demo.fl!, demo.wind!, [], who, { scale: g.R / 330, t: seconds, showNets: true, text: 1 }, demo.born!);
 }
 
-const sim: Page = { title: 'Talent vs Luck', tagline: 'Build two people, mix their talent, money and luck, and see who ends richer in a million futures.', poster, page };
+const sim: Page = { title: 'Talent vs Luck', video: VIDEO, tagline: 'Build two people, mix their talent, money and luck, and see who ends richer in a million futures.', poster, page };
 export default sim;
