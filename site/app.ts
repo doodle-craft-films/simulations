@@ -103,9 +103,9 @@ async function play(entry: Entry, link: Link) {
   // ---- the parts of the page
   const map = h('canvas', { tabindex: 0, role: 'img', 'aria-label': `Map of ${sim.title}` }), chart = h('canvas', { tabindex: 0, role: 'slider', 'aria-label': `${sim.unit}`, 'aria-valuemin': 0 });
   const hist = document.createElement('canvas');
-  const hud = h('div', { cls: 'hud sh' }), yearNum = h('span'), chips = sim.kinds.map((k) => ({ k, n: h('span'), el: null as HTMLElement | null }));
-  hud.append(h('div', { cls: 'chip year cut' }, h('small', {}, sim.unit), yearNum));
-  for (const c of chips) hud.append((c.el = h('div', { cls: 'chip cut', style: `--fill:${c.k.color};color:${c.k.ink}` }, h('small', {}, c.k.plural), c.n)));
+  // the counters: the year and how many of each kind, one strip in the header (a kind's colour on the map is the line under its number)
+  const yearNum = h('b'), chips = sim.kinds.map((k) => ({ k, n: h('b'), el: null as HTMLElement | null }));
+  const stats = h('div', { cls: 'stats', style: `--n:${sim.kinds.length}` }, h('div', { cls: 'year' }, h('small', {}, sim.unit), yearNum), ...chips.map((c) => (c.el = h('div', { style: `--k:${c.k.color}` }, h('small', {}, c.k.plural), c.n))));
   const bannerEl = h('div', { cls: 'banner cut', hidden: true, role: 'status' }), infoEl = h('div', { cls: 'banner info cut', hidden: true }), busy = h('div', { cls: 'busy cut', hidden: true });
   const playBtn = h('button', { cls: 'btn gold cut', onclick: () => setPlaying(!playing) }), facts = h('div', { cls: 'facts' });
   const prev = h('button', { cls: 'btn cut', 'aria-label': 'Previous moment', title: 'Previous moment', onclick: () => hop(-1) }, icon(I.prev)), next = h('button', { cls: 'btn cut', 'aria-label': 'Next moment', title: 'Next moment', onclick: () => hop(1) }, icon(I.next));
@@ -117,8 +117,10 @@ async function play(entry: Entry, link: Link) {
     h('div', { cls: 'who' }, ...sim.kinds.flatMap((k) => [h('b', { style: `background:${k.color};color:${k.ink}` }, k.name), h('span', {}, k.says)])),
     h('div', { cls: 'row' }, sim.video ? h('a', { href: sim.video, target: '_blank', rel: 'noopener' }, 'Watch the video') : h('span'), h('button', { cls: 'btn gold cut', onclick: () => about.close() }, 'Got it'))));
   app.replaceChildren(h('main', { cls: 'play' },
-    h('div', { cls: 'map' }, map, hud,
-      h('div', { cls: 'corner sh' }, h('a', { cls: 'btn cut back', href: '#', style: 'text-decoration:none;color:inherit', title: 'All simulations' }, CHANNEL), sim.video ? watch(sim.video) : null, h('button', { cls: 'btn cut', onclick: () => about.showModal() }, 'How it works'), h('button', { cls: 'btn gold cut', onclick: share }, 'Share')),
+    h('div', { cls: 'map topped' },
+      h('header', { cls: 'top' }, h('a', { cls: 'back', href: '#', title: 'All simulations' }, `← ${CHANNEL}`), h('h1', {}, sim.title), stats,
+        h('div', { cls: 'do' }, sim.video ? watch(sim.video) : null, h('button', { cls: 'btn cut', 'aria-label': 'How it works', title: 'How it works', onclick: () => about.showModal() }, h('span', { cls: 'wide' }, 'How it works'), h('span', { cls: 'slim' }, '?')), h('button', { cls: 'btn gold cut', onclick: share }, 'Share'))),
+      map,
       h('div', { cls: 'zoom sh' }, h('button', { cls: 'btn cut', 'aria-label': 'Zoom in', onclick: () => zoomBy(1.6) }, '+'), h('button', { cls: 'btn cut', 'aria-label': 'Zoom out', onclick: () => zoomBy(1 / 1.6) }, '−')),
       bannerEl, infoEl, busy),
     h('section', { cls: 'time', 'aria-label': 'Timeline' }, h('div', { cls: 'ctrl' }, playBtn, prev, next, more, speeds, facts), track),
@@ -170,7 +172,7 @@ async function play(entry: Entry, link: Link) {
 
   // ---- the map
   const view = (): View => {
-    const d = map.width / Math.max(1, map.clientWidth), narrow = map.clientWidth < 600, v = whole(painter, map.width, map.height, (narrow ? 112 : 64) * d, narrow ? 0.94 : 0.93), s = v.s * zoom;
+    const d = map.width / Math.max(1, map.clientWidth), v = whole(painter, map.width, map.height, 4 * d, 0.94), s = v.s * zoom;
     const k = clamp(zoom - 1, 0, 1), midY = v.oy + Y0 * v.s;
     return { s, ox: map.width / 2 - cx * s, oy: midY + (map.height / 2 - midY) * k - cy * s, w: map.width, h: map.height };
   };
